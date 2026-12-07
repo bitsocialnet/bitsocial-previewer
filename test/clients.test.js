@@ -39,16 +39,16 @@ test('5chan catalog share link -> generic page', () => {
 })
 
 test('5chan full-address board identifier works (dots allowed)', () => {
-  const r = resolve('s.5chan.app', '/board.eth/thread/QmAbc')
+  const r = resolve('s.5chan.app', '/board.bso/thread/QmAbc')
   assert.equal(r.cid, 'QmAbc')
-  assert.equal(r.appUrl, 'https://5chan.app/#/board.eth/thread/QmAbc')
+  assert.equal(r.appUrl, 'https://5chan.app/#/board.bso/thread/QmAbc')
 })
 
 test('legacy /p/{address}/c/{cid} maps to the new thread route', () => {
-  const r = resolve('s.5chan.app', '/p/board.eth/c/QmLegacyCid')
+  const r = resolve('s.5chan.app', '/p/board.bso/c/QmLegacyCid')
   assert.equal(r.kind, 'thread')
   assert.equal(r.cid, 'QmLegacyCid')
-  assert.equal(r.appUrl, 'https://5chan.app/#/board.eth/thread/QmLegacyCid')
+  assert.equal(r.appUrl, 'https://5chan.app/#/board.bso/thread/QmLegacyCid')
 })
 
 test('bare board path -> generic page', () => {
@@ -75,26 +75,26 @@ test('reported Seedit share link preserves the community and post in the hash re
 })
 
 test('Seedit clean and legacy post links redirect to the comments route', () => {
-  for (const path of ['/community.eth/comments/QmSeeditCid', '/community.eth/c/QmSeeditCid', '/s/community.eth/c/QmSeeditCid']) {
+  for (const path of ['/community.bso/comments/QmSeeditCid', '/community.bso/c/QmSeeditCid', '/s/community.bso/c/QmSeeditCid']) {
     const r = resolve('s.seedit.app', path)
     assert.equal(r.kind, 'thread')
     assert.equal(r.cid, 'QmSeeditCid')
-    assert.equal(r.appUrl, 'https://seedit.app/#/s/community.eth/comments/QmSeeditCid')
+    assert.equal(r.appUrl, 'https://seedit.app/#/s/community.bso/comments/QmSeeditCid')
   }
 })
 
 test('Seedit community pages retain their hash redirect', () => {
-  for (const path of ['/s/community.eth', '/community.eth']) {
+  for (const path of ['/s/community.bso', '/community.bso']) {
     const r = resolve('s.seedit.app', path)
     assert.equal(r.kind, 'page')
-    assert.equal(r.appUrl, 'https://seedit.app/#/s/community.eth')
+    assert.equal(r.appUrl, 'https://seedit.app/#/s/community.bso')
   }
 })
 
 test('Seedit preview fallback preserves the post redirect when no comment is available', () => {
-  const r = resolve('s.seedit.app', '/s/community.eth/comments/QmSeeditCid')
+  const r = resolve('s.seedit.app', '/s/community.bso/comments/QmSeeditCid')
   const html = buildPreviewHtml({ ...r })
-  const appUrl = 'https://seedit.app/#/s/community.eth/comments/QmSeeditCid'
+  const appUrl = 'https://seedit.app/#/s/community.bso/comments/QmSeeditCid'
   assert.ok(html.includes(`og:url" content="${appUrl}"`))
   assert.ok(html.includes(`rel="canonical" href="${appUrl}"`))
   assert.ok(html.includes(`content="0; url=${appUrl}"`))
