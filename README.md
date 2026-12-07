@@ -70,7 +70,10 @@ previewer resolves shared comments through the box's pkc daemon over loopback RP
 (`PKC_RPC_URLS=ws://127.0.0.1:9138`); a fetch takes tens of milliseconds, and a
 hard timeout falls back to a generic card so a request never hangs. Public IPFS
 gateways (`IPFS_GATEWAY_URLS`) answer 404/429 or time out for current comment
-cids, and pkc-js ignores them while `PKC_RPC_URLS` is set.
+cids, and pkc-js ignores them while `PKC_RPC_URLS` is set. When a lookup fails,
+the previewer prints the daemon's last log lines about that cid after its own
+`getComment failed` line (`pkc.getLogs`, needs pkc-js 0.0.164 or later on the
+daemon).
 
 ```bash
 # on the box, in /opt/bitsocial-previewer (source synced or git-cloned):
