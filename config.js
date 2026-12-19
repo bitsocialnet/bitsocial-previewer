@@ -34,7 +34,7 @@ const buildPkcOptions = () => {
     options.ipfsGatewayUrls = gateways
   } else if (!rpc.length) {
     // public fallback only when not delegating to a local daemon
-    options.ipfsGatewayUrls = ['https://ipfs.io', 'https://ipfsgateway.xyz', 'https://gateway.routing.lol', 'https://gateway.routerofbitsocial.xyz']
+    options.ipfsGatewayUrls = ['https://ipfsgateway.xyz', 'https://gateway.routing.lol', 'https://gateway.routerofbitsocial.xyz', 'https://ipfs.io']
   }
 
   return options
