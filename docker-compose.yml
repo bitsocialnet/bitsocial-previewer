@@ -22,7 +22,7 @@ services:
       # PKC_RPC_URLS set, pkc-js ignores IPFS_GATEWAY_URLS (no fallback); remove
       # PKC_RPC_URLS to go back to gateways.
       PKC_RPC_URLS: ws://127.0.0.1:9138
-      IPFS_GATEWAY_URLS: https://gateway.forumindex.com,https://ipfsgateway.xyz,https://gateway.plebpubsub.xyz,https://ipfs.io
+      IPFS_GATEWAY_URLS: https://ipfsgateway.xyz,https://gateway.routing.lol,https://gateway.routerofbitsocial.xyz,https://ipfs.io
       GETCOMMENT_TIMEOUT_MS: "10000"
 
     logging:
